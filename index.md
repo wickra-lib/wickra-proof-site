@@ -1,10 +1,10 @@
 ---
 layout: home
-title: "Wickra Proof — Proof-of-Backtest: a deterministic report plus a canonical blake3 hash from a (spec, data) pair, recomputable byte-for-byte in ten languages"
+title: "Wickra Proof — Proof-of-Backtest with a canonical blake3 hash"
 titleTemplate: false
 
 hero:
-  name: "Wickra Proof"
+  name: "Wickra Proof "
   text: "Proof-of-Backtest."
   tagline: "Turn a (spec, data) pair into a deterministic report and a canonical blake3 hash that anyone can recompute byte-for-byte in ten languages."
   image:
