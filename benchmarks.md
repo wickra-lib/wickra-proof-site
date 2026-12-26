@@ -3,13 +3,7 @@ title: Benchmarks
 description: "A proof's cost is dominated by the backtest run itself; canonicalization and the blake3 hash are a thin, near-constant tail on top. The benchmarks here measure prove end-to-end…"
 ---
 
-# Benchmarks
-
-::: tip Looking for the indicator library's numbers?
-This page is about Wickra Proof. Wickra's own indicator benchmarks — the
-comparison against TA-Lib, talipp, pandas-ta and the other Rust TA crates —
-live at [wickra.org](https://wickra.org/benchmarks).
-:::
+# Wickra Proof benchmarks
 
 A proof's cost is dominated by the backtest run itself; canonicalization and the
 blake3 hash are a thin, near-constant tail on top. The benchmarks here measure
@@ -28,8 +22,8 @@ The `proof-bench` crate (criterion) covers:
 
 ## Methodology
 
-Run against fixed, in-process synthetic universes so the numbers are reproducible
-and contain no I/O variance:
+The bench proves runs over candle series it generates in memory, so no file read is
+timed:
 
 ```bash
 cargo bench -p proof-bench
@@ -70,5 +64,3 @@ These figures bound the prove / canonicalize work only. End-to-end time in a rea
 run also depends on loading the candle series from disk, which these in-process
 benchmarks do not capture. `verify` recomputes `prove`, so its cost tracks the
 `prove` figures above plus a second canonicalize.
-
-The numbers above are the ones in the repository's [`BENCHMARKS.md`](https://github.com/wickra-lib/wickra-proof/blob/main/BENCHMARKS.md), measured with the commands it names.
