@@ -3,13 +3,12 @@
 **Proof-of-Backtest. Turn a `(spec, data)` pair into a deterministic backtest report *and* a canonical blake3 hash that anyone can recompute byte-for-byte in ten languages — for WASM. `npm install wickra-proof-wasm` — pure WebAssembly, runs anywhere a modern JS engine does.**
 
 ```bash
-npm install wickra-proof-wasm
+npm install wickra-proof-wasm    # a build for bundlers, ready on import
+# without a bundler, from the repository: wasm-pack build bindings/wasm --target web
 ```
 
 ```js
-import init, { Prover, version } from "wickra-proof-wasm";
-
-await init();
+import { Prover, version } from "wickra-proof-wasm";
 
 const prover = new Prover();
 const proof = JSON.parse(
