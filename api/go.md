@@ -19,7 +19,11 @@ func main() {
 	p := wickra.New()
 	defer p.Close()
 
-	cmd := `{"cmd":"prove","spec":{"strategy":{...},"dataset_ref":"BTCUSDT/1h"},` +
+	strategy := `{"symbol":"BTCUSDT","timeframe":"1h",` +
+		`"indicators":{"fast":{"type":"Ema","params":[3]},"slow":{"type":"Ema","params":[8]}},` +
+		`"entry":{"cross_above":["fast","slow"]},"exit":{"cross_below":["fast","slow"]},` +
+		`"sizing":{"type":"fixed_fraction","fraction":0.95}}`
+	cmd := `{"cmd":"prove","spec":{"strategy":` + strategy + `,"dataset_ref":"BTCUSDT/1h"},` +
 		`"data":{"BTCUSDT":[{"time":1,"open":100,"high":101,"low":99,"close":100,"volume":1000}]}}`
 
 	proof, err := p.Command(cmd)

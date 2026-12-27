@@ -9,11 +9,11 @@ dotnet add package Wickra.Proof
 The binding is a thin, faithful surface over the same command boundary every other binding drives, so a request built here produces the same canonical bytes it would in Rust, Python or Go.
 
 ```csharp
-using WickraProof;
+using Wickra.Proof;
 
 using var handle = new Prover();
 string response = handle.Command("""{"cmd":"version"}""");
-Console.WriteLine(response);
+Console.WriteLine(response); // {"engine_version":"...","version":"..."}
 ```
 
 ## More
