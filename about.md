@@ -12,11 +12,12 @@ A backtest screenshot proves nothing. A number anyone can independently recomput
 
 ## Open source
 
-Released under the **MIT OR Apache-2.0** license — permissive, OSI-approved and
-free for any use, including commercial. Source, issues and releases on
-[GitHub](https://github.com/wickra-lib/wickra-proof).
+Prover, verifier and the golden proofs every binding must reproduce are in
+[wickra-lib/wickra-proof](https://github.com/wickra-lib/wickra-proof). License:
+[MIT](https://github.com/wickra-lib/wickra-proof/blob/main/LICENSE-MIT) or
+[Apache-2.0](https://github.com/wickra-lib/wickra-proof/blob/main/LICENSE-APACHE).
 
 ## Disclaimer
 
-Wickra Proof is software, **not** a trading system, and is provided **as-is with no
-warranty**. It does not give financial advice. Use it at your own risk.
+A proof fixes what a backtest computed. It does not make the strategy a good one.
+The [Wickra disclaimer](https://wickra.org/about#disclaimer) applies.

@@ -1,15 +1,17 @@
 ---
 layout: home
-title: "Wickra Proof — Proof-of-Backtest: a deterministic report plus a canonical blake3 hash from a (spec, data) pair, recomputable byte-for-byte in ten languages"
+title: "Wickra Proof — Proof-of-Backtest with a canonical blake3 hash"
 titleTemplate: false
 
 hero:
-  name: "Wickra Proof"
+  name: "Wickra Proof "
   text: "Proof-of-Backtest."
   tagline: "Turn a (spec, data) pair into a deterministic report and a canonical blake3 hash that anyone can recompute byte-for-byte in ten languages."
   image:
     src: /wickra-mark.svg
     alt: "Wickra Proof"
+    width: 320
+    height: 320
   actions:
     - theme: brand
       text: View on GitHub
@@ -49,20 +51,21 @@ const installTabs = [
 
 ## Install
 
-The same engine from every language — native Rust, Python, Node.js and WASM, plus a C
-ABI for C, C++, C#, Go, Java and R.
+Prove in one language, verify in another: the hash does not depend on which of these
+packages computed it.
 
 <InstallTabs :tabs="installTabs" />
 
-The [API pages](/api/rust) carry a quick start per language; the
-[repository README](https://github.com/wickra-lib/wickra-proof#readme) the same in one place.
+The first proof, language by language: [API pages](/api/rust).
 
 ## Built on the Wickra core
 
-Wickra Proof is part of the [Wickra](https://wickra.org) ecosystem — one indicator core,
-twenty-three products, the same ten-language binding surface in every one of them,
-checked byte-for-byte by a golden corpus in every repository.
+`prove` runs [`wickra-backtest`](https://github.com/wickra-lib/wickra-backtest), sorts and
+rounds its report into the canonical form and hashes that with blake3. The proof names the
+engine version, because a new engine may give a new report.
+To answer a claimed report with a verdict instead of a hash, use
+[Wickra Verify](https://verify.wickra.org); to keep the strategy secret,
+[Wickra ZK](https://zk.wickra.org).
 
-> Wickra Proof is a software library, not a trading system, and gives no financial
-> advice — its outputs are deterministic transforms of the input data and do not
-> predict future returns. Use it at your own risk.
+> A reproduced hash proves the arithmetic. Whether the backtest was honest is still up to you.
+> The [Wickra disclaimer](https://wickra.org/about#disclaimer) applies.

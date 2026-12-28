@@ -11,11 +11,11 @@ const { Prover } = require("wickra-proof");
 
 const prover = new Prover();
 
-const proof = JSON.parse(prover.command(JSON.stringify({
-  cmd: "prove",
-  spec: { strategy, dataset_ref: "BTCUSDT/1h" },
-  data: { BTCUSDT: candles },
-})));
+// strategy: a wickra-backtest StrategySpec, candles: the bars it ran over
+const spec = { strategy, dataset_ref: "BTCUSDT/1h" };
+const data = { BTCUSDT: candles };
+
+const proof = JSON.parse(prover.command(JSON.stringify({ cmd: "prove", spec, data })));
 console.log(proof.report_hash);
 
 const verdict = JSON.parse(prover.command(JSON.stringify({

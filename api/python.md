@@ -12,11 +12,11 @@ from wickra_proof import Prover
 
 prover = Prover()
 
-proof = json.loads(prover.command(json.dumps({
-    "cmd": "prove",
-    "spec": {"strategy": strategy, "dataset_ref": "BTCUSDT/1h"},
-    "data": {"BTCUSDT": candles},
-})))
+# strategy: a wickra-backtest StrategySpec, candles: the bars it ran over
+spec = {"strategy": strategy, "dataset_ref": "BTCUSDT/1h"}
+data = {"BTCUSDT": candles}
+
+proof = json.loads(prover.command(json.dumps({"cmd": "prove", "spec": spec, "data": data})))
 print(proof["report_hash"])
 
 verdict = json.loads(prover.command(json.dumps({
